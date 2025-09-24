@@ -1,0 +1,64 @@
+
+.app-container {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6; 
+  margin: 0;
+  padding: 0;
+}
+.app-nav {
+  position: fixed;        
+  top: 0;                 
+  left: 0;               
+  width: 100%;            
+  background-color: #2b3541;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: center; 
+  gap: 40px;
+  z-index: 1000;          
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+.app-content {
+  padding: 24px;
+  padding-top: 80px; 
+  display: flex;
+  justify-content: center;
+}
+
+.app-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.app-nav a:hover {
+  text-decoration: underline;
+}
+
+.app-content {
+  padding: 24px;
+  display: flex;
+  justify-content: center; 
+}
+
+.page-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: bold;
+  color: #1d4ed8;
+  text-align: center;
+  margin: 0;
+  padding: 20px 0;
+}

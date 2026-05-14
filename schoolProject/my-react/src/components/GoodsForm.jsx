@@ -1,6 +1,5 @@
 import { useState } from "react";
 import axios from "axios";
-import "./GoodsPage.css"; 
 
 export default function GoodsForm({ onAdd }) {
   const [form, setForm] = useState({
@@ -32,15 +31,15 @@ export default function GoodsForm({ onAdd }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="form-container">
-      <div className="form-grid">
+    <form onSubmit={handleSubmit} className="rounded-4xl bg-white p-8 shadow-lg shadow-slate-200">
+      <div className="grid gap-4 sm:grid-cols-2">
         <input
           type="text"
           name="name"
           placeholder="Name"
           value={form.name}
           onChange={handleChange}
-          className="form-input"
+          className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400"
         />
         <input
           type="text"
@@ -48,7 +47,7 @@ export default function GoodsForm({ onAdd }) {
           placeholder="Category"
           value={form.category}
           onChange={handleChange}
-          className="form-input"
+          className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400"
         />
         <input
           type="number"
@@ -56,7 +55,7 @@ export default function GoodsForm({ onAdd }) {
           placeholder="Price"
           value={form.price}
           onChange={handleChange}
-          className="form-input"
+          className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400"
         />
         <input
           type="number"
@@ -64,7 +63,7 @@ export default function GoodsForm({ onAdd }) {
           placeholder="Quantity"
           value={form.quantity}
           onChange={handleChange}
-          className="form-input"
+          className="w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400"
         />
       </div>
       <textarea
@@ -72,9 +71,9 @@ export default function GoodsForm({ onAdd }) {
         placeholder="Description"
         value={form.description}
         onChange={handleChange}
-        className="form-textarea"
+        className="mt-4 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-slate-400"
       />
-      <button type="submit" className="form-button">
+      <button type="submit" className="mt-6 inline-flex w-full items-center justify-center rounded-3xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
         Add Good
       </button>
     </form>

@@ -30,7 +30,16 @@ export async function createGood(req, res) {
       return res.status(400).json({ error: "Name, category, and price are required" });
     }
 
-    const newGood = new Good({ name, category, price, quantity, description });
+    const safeQuantity = parseInt(quantity, 10) || 0;
+    const newGood = new Good({
+      name,
+      category,
+      price,
+      quantity: safeQuantity,
+      description,
+      inStock: safeQuantity > 0,
+    });
+
     const savedGood = await newGood.save();
     res.status(201).json(savedGood);
   } catch (err) {
@@ -41,9 +50,16 @@ export async function createGood(req, res) {
 // ✅ Update good
 export async function updateGood(req, res) {
   try {
+    const updateBody = { ...req.body };
+    if (updateBody.quantity !== undefined) {
+      const safeQuantity = parseInt(updateBody.quantity, 10) || 0;
+      updateBody.quantity = safeQuantity;
+      updateBody.inStock = safeQuantity > 0;
+    }
+
     const updatedGood = await Good.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      updateBody,
       { new: true, runValidators: true }
     );
 
